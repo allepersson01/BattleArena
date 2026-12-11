@@ -7,6 +7,9 @@ public class MatchResult {
     private final String playerCharacter;
     private final String computerCharacter;
     private final String winner;
+    public String getWinner() {
+        return winner;
+    }
     private final int rounds;
 
     public MatchResult(String playerName, String playerCharacter,
@@ -21,6 +24,9 @@ public class MatchResult {
     public String toFileString() {
         return playerName + ";" + playerCharacter + ";" +
                 computerCharacter + ";" + winner + ";" + rounds;
+    }
+    public int getRounds() {
+        return rounds;
     }
 }
 
