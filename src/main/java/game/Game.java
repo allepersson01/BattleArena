@@ -1,5 +1,7 @@
 package game;
 import characters.Character;
+import server.MatchResult;
+
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -38,7 +40,7 @@ public class Game {
                 + " damage!");
     }
 
-    public void play(){
+    public MatchResult play(){
         boolean playerTurn = ThreadLocalRandom.current().nextBoolean();
         int round = 1;
 
@@ -70,7 +72,21 @@ public class Game {
         }else{
             System.out.println("Computer Wins!");
         }
-    }
+        String winner;
+
+        if (player.isAlive()) {
+            winner = player.getName();
+        } else {
+            winner = computer.getName();
+        }
+
+        return new MatchResult(
+                player.getName(),
+                player.getClass().getSimpleName(),
+                computer.getClass().getSimpleName(),
+                winner,
+                round - 1
+        );}
 
     private ActionType choosePlayerAction() {
 

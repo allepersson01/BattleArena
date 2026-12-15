@@ -1,5 +1,6 @@
 package characters;
 import org.junit.jupiter.api.Test;
+import server.MatchResult;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -49,4 +50,25 @@ public class WarriorTest {
             warrior.takeDamage(40);
             assertEquals(100, warrior.getHp());
         }
+    @Test
+    void warriorShouldHaveName() {
+        Warrior warrior = new Warrior("Testare");
+        assertEquals("Testare", warrior.getName());
+    }
+    @Test
+    void shouldReturnCorrectWinner() {
+        MatchResult result = new MatchResult(
+                "Alle", "Warrior", "Mage", "Alle", 3
+        );
+
+        assertEquals("Alle", result.getWinner());
+    }
+    @Test
+    void shouldReturnNumberOfRounds() {
+        MatchResult result = new MatchResult(
+                "Alle", "Warrior", "Mage", "Alle", 3
+        );
+
+        assertEquals(3, result.getRounds());
+    }
 }
