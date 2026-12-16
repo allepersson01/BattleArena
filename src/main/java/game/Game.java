@@ -2,6 +2,7 @@ package game;
 import characters.Character;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
+import server.MatchResult;
 
 public class Game {
     private final Character player;
@@ -38,7 +39,8 @@ public class Game {
                 + " damage!");
     }
 
-    public void play(){
+    public MatchResult play() {
+
         boolean playerTurn = ThreadLocalRandom.current().nextBoolean();
         int round = 1;
 
@@ -50,13 +52,13 @@ public class Game {
             System.out.println("Computer starts!");
         }
 
-        while(player.isAlive() && computer.isAlive()){
+        while (player.isAlive() && computer.isAlive()) {
             System.out.println("===== ROUND " + round + " =====");
-            if(playerTurn){
+            if (playerTurn) {
                 System.out.println("Your turn:");
                 ActionType action = choosePlayerAction();
                 performAction(player, computer, action);
-            }else{
+            } else {
                 System.out.println("Computers turn:");
                 ActionType action = computerAI.chooseAction();
                 performAction(computer, player, action);
@@ -65,11 +67,23 @@ public class Game {
             playerTurn = !playerTurn;
             round++;
         }
-        if(player.isAlive()){
-            System.out.println(player.getName() + " Wins!");
-        }else{
+        String winner;
+
+        if (player.isAlive()) {
+            winner = player.getName();
+            System.out.println(winner + " Wins!");
+        } else {
+            winner = computer.getName();
             System.out.println("Computer Wins!");
         }
+
+        return new MatchResult(
+                player.getName(),
+                player.getClass().getSimpleName(),
+                computer.getClass().getSimpleName(),
+                winner,
+                round - 1
+        );
     }
 
     private ActionType choosePlayerAction() {

@@ -2,6 +2,9 @@ import characters.Warrior;
 import characters.Archer;
 import characters.Mage;
 import game.Game;
+import client.Client;
+import server.MatchResult;
+import server.Server;
 
 public class Main {
     public static void main(String[] args) {
@@ -9,6 +12,9 @@ public class Main {
         Mage computer = new Mage("Veigar");
         Game game = new Game(player, computer);
 
-        game.play();
+        MatchResult result = game.play();
+
+        Client client = new Client();
+        client.sendResult(result.toFileString());
     }
 }
