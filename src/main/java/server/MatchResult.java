@@ -7,9 +7,6 @@ public class MatchResult {
     private final String playerCharacter;
     private final String computerCharacter;
     private final String winner;
-    public String getWinner() {
-        return winner;
-    }
     private final int rounds;
 
     public MatchResult(String playerName, String playerCharacter,
@@ -22,11 +19,30 @@ public class MatchResult {
     }
 
     public String toFileString() {
-        return playerName + ";" + playerCharacter + ";" +
-                computerCharacter + ";" + winner + ";" + rounds;
+        return clean(playerName) + ";" + playerCharacter + ";" +
+                computerCharacter + ";" + clean(winner) + ";" + rounds;
+    }
+
+    private static String clean(String name) {
+        return name.replace(';', ',').replace('\r', ' ').replace('\n', ' ');
+    }
+
+    static boolean isValidLine(String line) {
+        String[] fields = line.split(";", -1);
+        if (fields.length != 5 || line.contains("\n") || line.contains("\r")) {
+            return false;
+        }
+        try {
+            return Integer.parseInt(fields[4]) > 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    public String getWinner() {
+        return winner;
     }
     public int getRounds() {
         return rounds;
     }
 }
-

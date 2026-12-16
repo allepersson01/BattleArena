@@ -3,7 +3,6 @@ import characters.Archer;
 import characters.Mage;
 import game.Game;
 import client.Client;
-import server.Server;
 import server.MatchResult;
 import java.util.Scanner;
 import java.util.Random;
@@ -47,12 +46,12 @@ public class Main {
         }
         Game game = new Game(player, computer);
 
-        Server server = new Server();
-        Client client = new Client(server);
+        Client client = new Client();
 
         MatchResult result = game.play();
 
-        client.sendResult(result);
-        client.showMatchHistory();
+        if (client.sendResult(result)) {
+            client.showMatchHistory();
+        }
     }
 }
